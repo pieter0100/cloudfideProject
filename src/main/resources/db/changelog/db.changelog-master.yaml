@@ -1,0 +1,37 @@
+databaseChangeLog:
+  - changeSet:
+      id: 1
+      author: Piotr
+      changes:
+        - createTable:
+            tableName: producer
+            columns:
+              - column:
+                  name: uuid
+                  type: uuid
+                  constraints:
+                    primaryKey: true
+                    nullable: false
+              - column:
+                  name: producer_name
+                  type: varchar(100)
+  - changeSet:
+      id: 2
+      author: Piotr
+      changes:
+        - createTable:
+            tableName: product
+            columns:
+              - column:
+                  name: uuid
+                  type: UUID
+                  constraints:
+                    primaryKey: true
+                    nullable: false
+              - column:
+                  name: product_name
+                  type: varchar(100)
+              - column:
+                  name: producer_uuid
+                  type: UUID
+
