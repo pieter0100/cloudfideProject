@@ -35,6 +35,12 @@ public class ProducerService {
         return new ProducerDTOList(producerDTOS);
     }
 
-
-
+    public List<Producer> findProducerByProducerName(String producerName) {
+       try{
+           return producerRepository.findByProducerName(producerName);
+       } catch (Exception e) {
+           System.out.println("Error while finding producer by producer name: " + producerName);
+           throw new RuntimeException(e);
+       }
+    }
 }

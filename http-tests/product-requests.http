@@ -1,0 +1,20 @@
+### GET all products
+
+GET http://localhost:8080/products
+
+### POST request to add new product to db
+POST http://localhost:8080/products
+Content-Type: application/json
+
+{
+  "productName": "Super TV",
+  "producerName": "Jacobs and Sons",
+  "attributes": {
+    "color": "black",
+    "isSmartDevice": true,
+    "price": 2999.99
+  }
+}
+
+### GET all producers
+GET http://localhost:8080/producers

@@ -1,8 +1,14 @@
 package com.cloudfideproject.controller;
 
+import com.cloudfideproject.dto.product.ProductDTO;
 import com.cloudfideproject.dto.product.ProductDTOList;
+import com.cloudfideproject.entity.Product;
 import com.cloudfideproject.service.ProductService;
+import org.springframework.http.HttpStatus;
+import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.GetMapping;
+import org.springframework.web.bind.annotation.PostMapping;
+import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RestController;
 
 @RestController
@@ -16,5 +22,11 @@ public class ProductsController {
     @GetMapping("/products")
     public ProductDTOList products() {
         return productService.getProductDTOS();
+    }
+
+    @PostMapping("/products")
+    public ResponseEntity createProduct(@RequestBody ProductDTO productDTO) {
+        productService.saveDTOProduct(productDTO);
+        return ResponseEntity.status(HttpStatus.CREATED).build();
     }
 }

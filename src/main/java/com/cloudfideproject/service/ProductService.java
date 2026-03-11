@@ -2,6 +2,7 @@ package com.cloudfideproject.service;
 
 import com.cloudfideproject.dto.product.ProductDTO;
 import com.cloudfideproject.dto.product.ProductDTOList;
+import com.cloudfideproject.entity.Producer;
 import com.cloudfideproject.entity.Product;
 import com.cloudfideproject.repository.ProductRepository;
 import org.springframework.stereotype.Service;
@@ -11,9 +12,11 @@ import java.util.List;
 @Service
 public class ProductService {
     private final ProductRepository productRepository;
+    private final ProducerService producerService;
 
-    public ProductService(ProductRepository productRepository) {
+    public ProductService(ProductRepository productRepository, ProducerService producerService) {
         this.productRepository = productRepository;
+        this.producerService = producerService;
     }
 
     public Product saveProduct(Product product) {
@@ -42,5 +45,14 @@ public class ProductService {
                 .toList();
 
         return new ProductDTOList(productDTOS);
+    }
+
+    public Product saveDTOProduct(ProductDTO productDTO) {
+        List<Producer> producers = producerService.findProducerByProducerName(productDTO.getProducerName());
+
+        // for this small project I assume that producers names are unique so list will return only one producer
+        Product product = new Product(productDTO.getProductName(), producers.get(0), productDTO.getAttributes());
+
+        return productRepository.save(product);
     }
 }

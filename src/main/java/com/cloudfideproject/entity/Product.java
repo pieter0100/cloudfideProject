@@ -3,12 +3,14 @@ package com.cloudfideproject.entity;
 import io.hypersistence.utils.hibernate.type.json.JsonType;
 import jakarta.persistence.*;
 import lombok.Getter;
+import lombok.Setter;
 import org.hibernate.annotations.Type;
 
 import java.util.HashMap;
 import java.util.Map;
 import java.util.UUID;
 
+@Setter
 @Getter
 @Entity
 public class Product {

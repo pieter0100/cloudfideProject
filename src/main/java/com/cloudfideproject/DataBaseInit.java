@@ -24,16 +24,16 @@ public class DataBaseInit implements CommandLineRunner {
     public void run(String... args) throws Exception {
         System.out.printf("Inserting into producer and products table\n");
 
-        Faker faker = new Faker(new Locale("en"));
-        Random random = new Random();
+        Random random = new Random(10);
+        Faker faker = new Faker(new Locale("en"), random);
 
         // 100 producers
         for (int i = 0; i < 100; i++) {
-            Producer fakeProducer = new Producer(faker.commerce().brand());
+            Producer fakeProducer = new Producer(faker.company().name());
 
             producerRepository.save(fakeProducer);
 
-            // 3-11 attributes per product
+            // add 0-5 products with 3-11 attributes
             for (int j = 0; j < random.nextInt(5); j++) {
                 String fakeProductName = faker.commerce().productName();
 
