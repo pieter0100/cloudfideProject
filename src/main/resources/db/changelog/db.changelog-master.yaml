@@ -32,6 +32,9 @@ databaseChangeLog:
                   name: product_name
                   type: varchar(100)
               - column:
+                  name: attributes
+                  type: JSON
+              - column:
                   name: producer_uuid
                   type: UUID
 

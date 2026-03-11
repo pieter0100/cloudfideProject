@@ -59,6 +59,19 @@
             <version>2.2.224</version>
             <scope>runtime</scope>
         </dependency>
+        <!-- to generate data to database -->
+        <dependency>
+            <groupId>net.datafaker</groupId>
+            <artifactId>datafaker</artifactId>
+            <version>2.1.0</version>
+        </dependency>
+        <!-- to map json into database       -->
+        <dependency>
+            <groupId>io.hypersistence</groupId>
+            <artifactId>hypersistence-utils-hibernate-63</artifactId>
+            <version>3.7.3</version>
+        </dependency>
+
     </dependencies>
 
     <build>

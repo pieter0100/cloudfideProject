@@ -1,21 +1,24 @@
 package com.cloudfideproject.entity;
 
+import io.hypersistence.utils.hibernate.type.json.JsonType;
 import jakarta.persistence.*;
 import lombok.Getter;
+import org.hibernate.annotations.Type;
 
+import java.util.HashMap;
+import java.util.Map;
 import java.util.UUID;
 
 @Getter
 @Entity
 public class Product {
 
-    public Product() {
+    public Product() {}
 
-    }
-
-    public Product(String productName, Producer producer) {
+    public Product(String productName, Producer producer, Map<String, Object> attributes) {
         this.productName = productName;
         this.producer = producer;
+        this.attributes = attributes;
     }
 
     @Id
@@ -23,6 +26,11 @@ public class Product {
     private UUID uuid;
 
     private String productName;
+
+    // store attributes by json because amount of attributes is changing
+    @Type(JsonType.class)
+    @Column(columnDefinition = "json")
+    private Map<String, Object> attributes = new HashMap<>();
 
     @ManyToOne
     @JoinColumn(name="producer_uuid")
