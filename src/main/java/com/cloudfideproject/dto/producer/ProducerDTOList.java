@@ -6,7 +6,7 @@ import java.util.List;
 
 @Getter
 public class ProducerDTOList {
-    private List<ProducerDTO> producerList;
+    private final List<ProducerDTO> producerList;
 
     public ProducerDTOList(List<ProducerDTO> producerDTOS) {
         this.producerList = producerDTOS;

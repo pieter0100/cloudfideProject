@@ -6,7 +6,7 @@ import java.util.List;
 
 @Getter
 public class ProductDTOList {
-    private List<ProductDTO> productList;
+    private final List<ProductDTO> productList;
 
     public ProductDTOList(List<ProductDTO> productDTOList) {
         this.productList = productDTOList;

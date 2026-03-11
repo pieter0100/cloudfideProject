@@ -5,8 +5,8 @@ import lombok.Getter;
 
 @Getter
 public class ProductDTO {
-    private String productName;
-    private String producerName;
+    private final String productName;
+    private final String producerName;
 
     public ProductDTO(Product product) {
         this.productName = product.getProductName();
