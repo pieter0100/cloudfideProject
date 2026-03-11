@@ -1,7 +1,7 @@
 package com.cloudfideproject.service;
 
-import com.cloudfideproject.dto.ProducerDTO;
-import com.cloudfideproject.dto.ProducerDTOS;
+import com.cloudfideproject.dto.producer.ProducerDTO;
+import com.cloudfideproject.dto.producer.ProducerDTOList;
 import com.cloudfideproject.entity.Producer;
 import com.cloudfideproject.repository.ProducerRepository;
 import org.springframework.stereotype.Service;
@@ -26,16 +26,14 @@ public class ProducerService {
         return producerRepository.findAll();
     }
 
-    public ProducerDTOS getProducerDTOS() {
+    public ProducerDTOList getProducerDTOS() {
         List<Producer> producers = findAllProducers();
 
-        Stream<Producer> producerStream = producers.stream();
-
-        List<ProducerDTO> producerDTOS = producerStream
+        List<ProducerDTO> producerDTOS = producers.stream()
                 .map(producer -> new ProducerDTO(producer))
                 .toList();
 
-        return new ProducerDTOS(producerDTOS);
+        return new ProducerDTOList(producerDTOS);
     }
 
 

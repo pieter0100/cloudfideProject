@@ -1,13 +1,9 @@
 package com.cloudfideproject.controller;
 
-import com.cloudfideproject.dto.ProducerDTO;
-import com.cloudfideproject.dto.ProducerDTOS;
-import com.cloudfideproject.entity.Producer;
+import com.cloudfideproject.dto.producer.ProducerDTOList;
 import com.cloudfideproject.service.ProducerService;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.RestController;
-
-import java.util.List;
 
 @RestController
 public class ProducerController {
@@ -19,7 +15,7 @@ public class ProducerController {
 
 
     @GetMapping("/producers")
-    public ProducerDTOS producers() {
+    public ProducerDTOList producers() {
         return producerService.getProducerDTOS();
     }
 

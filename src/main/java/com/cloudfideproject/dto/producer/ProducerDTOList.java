@@ -1,14 +1,14 @@
-package com.cloudfideproject.dto;
+package com.cloudfideproject.dto.producer;
 
 import lombok.Getter;
 
 import java.util.List;
 
 @Getter
-public class ProducerDTOS {
+public class ProducerDTOList {
     private List<ProducerDTO> producerList;
 
-    public ProducerDTOS(List<ProducerDTO> producerDTOS) {
+    public ProducerDTOList(List<ProducerDTO> producerDTOS) {
         this.producerList = producerDTOS;
     }
 }

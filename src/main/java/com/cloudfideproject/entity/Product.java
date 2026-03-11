@@ -1,9 +1,11 @@
 package com.cloudfideproject.entity;
 
 import jakarta.persistence.*;
+import lombok.Getter;
 
 import java.util.UUID;
 
+@Getter
 @Entity
 public class Product {
 

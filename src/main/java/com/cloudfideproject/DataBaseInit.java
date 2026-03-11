@@ -22,8 +22,8 @@ public class DataBaseInit implements CommandLineRunner {
         System.out.printf("Inserting into producer and product table\n");
 
         Producer producer;
-        for (int i = 0; i < 10; i++) {
-            producer = new Producer("test" + i);
+        for (int i = 0; i < 5; i++) {
+            producer = new Producer("producer " + i);
             try {
                 producerRepository.save(producer);
             } catch (Exception e) {
@@ -31,10 +31,11 @@ public class DataBaseInit implements CommandLineRunner {
             }
 
             try {
-                productRepository.save(new Product("test2", producer));
+                productRepository.save(new Product("product " + i, producer));
             } catch (Exception e) {
                 throw new RuntimeException(e);
             }
+
         }
 
     }
