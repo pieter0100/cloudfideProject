@@ -23,6 +23,11 @@ public class ProductsController {
         return ResponseEntity.status(HttpStatus.OK).body(productService.getProductDTOS());
     }
 
+    @GetMapping("/products/search")
+    public ResponseEntity productsByColorAndMaxPrice(@RequestParam String color) {
+        return ResponseEntity.status(HttpStatus.OK).body(productService.getProductDTOSByColor(color));
+    }
+
     @PostMapping("/products")
     public ResponseEntity createProduct(@RequestBody ProductDTO productDTO) {
         productService.saveDTOProduct(productDTO);

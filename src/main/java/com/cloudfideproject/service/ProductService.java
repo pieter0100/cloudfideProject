@@ -50,6 +50,16 @@ public class ProductService {
         return new ProductDTOList(productDTOS);
     }
 
+    public ProductDTOList getProductDTOSByColor(String color) {
+        List<Product> products = productRepository.findByColorInJson(color);
+
+        List<ProductDTO> productDTOS = products.stream()
+                .map(product -> new ProductDTO(product))
+                .toList();
+
+        return new ProductDTOList(productDTOS);
+    }
+
     public Product saveDTOProduct(ProductDTO productDTO) {
         Producer producers = producerService.findProducerByProducerName(productDTO.getProducerName());
 

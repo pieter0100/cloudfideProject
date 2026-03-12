@@ -34,3 +34,6 @@ Content-Type: application/json
 
 ### DELETE product
 DELETE http://localhost:8080/products/c563a1f5-7ecc-4d9a-9a03-7304431a7b62
+
+### GET product by selected color and max price
+GET http://localhost:8080/products/search?color=black
