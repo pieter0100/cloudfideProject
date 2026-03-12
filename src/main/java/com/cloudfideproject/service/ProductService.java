@@ -59,11 +59,11 @@ public class ProductService {
     }
 
     public void deleteProduct(UUID uuid) {
-        try{
-            productRepository.deleteById(uuid);
-        } catch (Exception e) {
-            throw new RuntimeException(e);
+        if (!productRepository.existsById(uuid)) {
+            throw new EntityNotFoundException("Nie można usunąć. Produkt o ID " + uuid + " nie istnieje.");
         }
+
+        productRepository.deleteById(uuid);
     }
 
     public void updateProduct(UUID uuid, ProductDTO productDTO) {

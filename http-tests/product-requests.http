@@ -19,7 +19,7 @@ Content-Type: application/json
 GET http://localhost:8080/producers
 
 ### PUT updated product
-PUT http://localhost:8080/products/1e28ecd1-e9a1-4d60-8cb5-3cca4176aedb
+PUT http://localhost:8080/products/c563a1f5-7ecc-4d9a-9a03-7304431a7b62
 Content-Type: application/json
 
 {
@@ -33,4 +33,4 @@ Content-Type: application/json
 }
 
 ### DELETE product
-DELETE http://localhost:8080/products/53ca0a16-eae6-4e18-a74e-571b2ecfcca0
+DELETE http://localhost:8080/products/c563a1f5-7ecc-4d9a-9a03-7304431a7b62
