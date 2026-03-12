@@ -8,6 +8,7 @@ import com.cloudfideproject.repository.ProductRepository;
 import org.springframework.stereotype.Service;
 
 import java.util.List;
+import java.util.UUID;
 
 @Service
 public class ProductService {
@@ -54,5 +55,13 @@ public class ProductService {
         Product product = new Product(productDTO.getProductName(), producers.get(0), productDTO.getAttributes());
 
         return productRepository.save(product);
+    }
+
+    public void deleteProduct(UUID uuid) {
+        try{
+            productRepository.deleteById(uuid);
+        } catch (Exception e) {
+            throw new RuntimeException(e);
+        }
     }
 }

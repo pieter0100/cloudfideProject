@@ -1,5 +1,4 @@
 ### GET all products
-
 GET http://localhost:8080/products
 
 ### POST request to add new product to db
@@ -18,3 +17,6 @@ Content-Type: application/json
 
 ### GET all producers
 GET http://localhost:8080/producers
+
+### DELETE product (uuid of our last product in our prepopulated db)
+DELETE http://localhost:8080/products/53ca0a16-eae6-4e18-a74e-571b2ecfcca0

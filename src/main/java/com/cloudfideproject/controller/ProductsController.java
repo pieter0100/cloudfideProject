@@ -6,10 +6,9 @@ import com.cloudfideproject.entity.Product;
 import com.cloudfideproject.service.ProductService;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
-import org.springframework.web.bind.annotation.GetMapping;
-import org.springframework.web.bind.annotation.PostMapping;
-import org.springframework.web.bind.annotation.RequestBody;
-import org.springframework.web.bind.annotation.RestController;
+import org.springframework.web.bind.annotation.*;
+
+import java.util.UUID;
 
 @RestController
 public class ProductsController {
@@ -28,5 +27,11 @@ public class ProductsController {
     public ResponseEntity createProduct(@RequestBody ProductDTO productDTO) {
         productService.saveDTOProduct(productDTO);
         return ResponseEntity.status(HttpStatus.CREATED).build();
+    }
+
+    @DeleteMapping("/products/{uuid}")
+    public ResponseEntity deleteProduct(@PathVariable UUID uuid) {
+        productService.deleteProduct(uuid);
+        return ResponseEntity.status(HttpStatus.NO_CONTENT).build();
     }
 }
