@@ -5,9 +5,11 @@ import com.cloudfideproject.dto.product.ProductDTOList;
 import com.cloudfideproject.entity.Producer;
 import com.cloudfideproject.entity.Product;
 import com.cloudfideproject.repository.ProductRepository;
+import jakarta.persistence.EntityNotFoundException;
 import org.springframework.stereotype.Service;
 
 import java.util.List;
+import java.util.Optional;
 import java.util.UUID;
 
 @Service
@@ -49,10 +51,9 @@ public class ProductService {
     }
 
     public Product saveDTOProduct(ProductDTO productDTO) {
-        List<Producer> producers = producerService.findProducerByProducerName(productDTO.getProducerName());
+        Producer producers = producerService.findProducerByProducerName(productDTO.getProducerName());
 
-        // for this small project I assume that producers names are unique so list will return only one producer
-        Product product = new Product(productDTO.getProductName(), producers.get(0), productDTO.getAttributes());
+        Product product = new Product(productDTO.getProductName(), producers, productDTO.getAttributes());
 
         return productRepository.save(product);
     }
@@ -63,5 +64,16 @@ public class ProductService {
         } catch (Exception e) {
             throw new RuntimeException(e);
         }
+    }
+
+    public void updateProduct(UUID uuid, ProductDTO productDTO) {
+        Product product = productRepository.findById(uuid)
+                .orElseThrow(() -> new EntityNotFoundException("Product with id " + uuid + " not found"));
+
+        product.setProductName(productDTO.getProductName());
+        product.setProducer(producerService.findProducerByProducerName(productDTO.getProducerName()));
+        product.setAttributes(productDTO.getAttributes());
+
+        productRepository.save(product);
     }
 }

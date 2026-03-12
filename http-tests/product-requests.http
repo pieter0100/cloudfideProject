@@ -18,5 +18,19 @@ Content-Type: application/json
 ### GET all producers
 GET http://localhost:8080/producers
 
-### DELETE product (uuid of our last product in our prepopulated db)
+### PUT updated product
+PUT http://localhost:8080/products/1e28ecd1-e9a1-4d60-8cb5-3cca4176aedb
+Content-Type: application/json
+
+{
+  "productName": "Lightweight Silk Shoes UPDATED",
+  "producerName": "Brakus LLC",
+  "attributes": {
+    "color": "black",
+    "isSmartDevice": true,
+    "price": 2999.99
+  }
+}
+
+### DELETE product
 DELETE http://localhost:8080/products/53ca0a16-eae6-4e18-a74e-571b2ecfcca0

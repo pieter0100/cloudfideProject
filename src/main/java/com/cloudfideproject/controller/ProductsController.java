@@ -19,8 +19,8 @@ public class ProductsController {
     }
 
     @GetMapping("/products")
-    public ProductDTOList products() {
-        return productService.getProductDTOS();
+    public ResponseEntity products() {
+        return ResponseEntity.status(HttpStatus.OK).body(productService.getProductDTOS());
     }
 
     @PostMapping("/products")
@@ -33,5 +33,11 @@ public class ProductsController {
     public ResponseEntity deleteProduct(@PathVariable UUID uuid) {
         productService.deleteProduct(uuid);
         return ResponseEntity.status(HttpStatus.NO_CONTENT).build();
+    }
+
+    @PutMapping("/products/{uuid}")
+    public ResponseEntity updateProduct(@PathVariable UUID uuid, @RequestBody ProductDTO productDTO) {
+        productService.updateProduct(uuid, productDTO);
+        return ResponseEntity.noContent().build();
     }
 }

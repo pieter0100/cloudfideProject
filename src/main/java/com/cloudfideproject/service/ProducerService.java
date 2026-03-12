@@ -35,9 +35,10 @@ public class ProducerService {
         return new ProducerDTOList(producerDTOS);
     }
 
-    public List<Producer> findProducerByProducerName(String producerName) {
+    public Producer findProducerByProducerName(String producerName) {
        try{
-           return producerRepository.findByProducerName(producerName);
+           // for this small project I assume that producers names are unique so list will return only one producer
+           return producerRepository.findByProducerName(producerName).get(0);
        } catch (Exception e) {
            System.out.println("Error while finding producer by producer name: " + producerName);
            throw new RuntimeException(e);
