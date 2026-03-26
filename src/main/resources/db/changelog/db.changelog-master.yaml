@@ -38,3 +38,20 @@ databaseChangeLog:
                   name: producer_uuid
                   type: UUID
 
+  - changeSet:
+      id: 3
+      author: Piotr
+      changes:
+        - addColumn:
+            tableName: producer
+            columns:
+              - column:
+                  name: registered_at
+                  type: timestamp
+        - addColumn:
+            tableName: product
+            columns:
+              - column:
+                  name: created_at
+                  type: timestamp
+

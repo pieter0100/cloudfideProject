@@ -6,6 +6,7 @@ import lombok.Getter;
 import lombok.Setter;
 import org.hibernate.annotations.Type;
 
+import java.util.Date;
 import java.util.HashMap;
 import java.util.Map;
 import java.util.UUID;
@@ -28,6 +29,9 @@ public class Product {
     private UUID uuid;
 
     private String productName;
+
+    @Column(name = "created_at")
+    private Date createdAt;
 
     // store attributes by json because amount of attributes is changing
     @Type(JsonType.class)
